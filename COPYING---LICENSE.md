@@ -2,14 +2,15 @@ The source code in the TPM2.0-TSS repository is releases under a few different o
 
 I'm using this page as a scratch pad to keep notes on which files are covered by which licenses. The end goal is to use this data to produce a meaningful COPYING file so our users / consumers don't have to pour over each source file when doing due diligence for their projects.
 
-<h2>Licenses</h2>
+## Licenses
 The licenses used in this project:
 Intel BSD 2-Clause
 TCG License
 
 
-<h2>Files</h2>
+##Files
 This is a two column table associating each of our source files with a license. The file name in the left column, the license in the right:
+
 License | File
 --------------
 ./common/platform.h |
