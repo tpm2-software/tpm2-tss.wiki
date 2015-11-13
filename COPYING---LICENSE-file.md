@@ -2,11 +2,14 @@ The source code in the TPM2.0-TSS repository is releases under a few different o
 
 I'm using this page as a scratch pad to keep notes on which files are covered by which licenses. The end goal is to use this data to produce a meaningful COPYING file so our users / consumers don't have to pour over each source file when doing due diligence for their projects.
 
+See [issue 67](https://github.com/01org/TPM2.0-TSS/issues/67) for the discussion that inspired the creation of this page.
+
 ## Licenses
 The licenses used in this project:
-Intel BSD 2-Clause
-TCG License
 
+* BSD 2-Clause (used by Intel)
+* TCG License
+* Something from Fraunhofer?
 
 ##Files
 This is a two column table associating each of our source files with a license. The file name in the left column, the license in the right:
