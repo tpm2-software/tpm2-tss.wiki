@@ -6,13 +6,13 @@ dynamic linking - libraries are linked at runtime with operating system support 
 dynamic loading - libraries are loaded at runtime and symbols resolved manually
 
 # Static and Dynamic Linking
-Static and dynamic linking to TCTI libraries is accomplished through a library specific initialization function. The authors of a TCTI module SHOULD minimize the possibility of name conflicts across TCTI modules by prefixing their initialization function name with a string unique to their library. While the name of this function is implementation specific, the type of the function SHOULD be:
+Static and dynamic linking to TCTI libraries is accomplished through a library specific initialization function. The authors of a TCTI module SHOULD minimize the possibility of name conflicts across TCTI modules by prefixing their initialization function name with a string unique to their library. While the name of this function is implementation specific, the type of the function SHOULD be, as defined in `tss2_tcti.h` as:
 
 ```
 typedef tss2_rc (*TSS2_TCTI_INIT) (TSS2_TCTI_CONTEXT *context, size_t *size, char *conf);
 ```
 
-Initialization functions of this type MUST initialize the provide TCTI context `context` of size `size` according to the configuration string in `conf`. The format of the configuration string `conf` is implementation specific. When provided with a NULL `context` this function MUST return the minimum size of the provided TCTI context structure in the `size` parameter. When provided with a NULL `conf` string the TCTI module MUST initialize the TCTI context with default values. These defaults are implementation specific. When a non-NULL `context` is provided, the `size` parameter MUST be no larger than memory area referenced by the `context` parameter.
+Initialization functions of this type MUST initialize the provided TCTI context `context` of size `size` according to the configuration string in `conf`. The format of the configuration string `conf` is implementation specific. When provided with a NULL `context` this function MUST return the minimum size of the caller supplied TCTI context structure in the `size` parameter. When provided with a NULL `conf` string the TCTI module MUST initialize the TCTI context with default values. These defaults are implementation specific. When a non-NULL `context` is provided, the value in the `size` parameter MUST be no larger than the size of the memory area referenced by the `context` parameter.
 
 Response Codes:
 - `TSS2_TCTI_BAD_VALUE` is returned if any parameters contain unexpected values.
@@ -20,13 +20,13 @@ Response Codes:
 - `TSS2_TCTI_BAD_CONTEXT` is returned if the `size` of the TCTI context provided is insufficient.
 
 # Dynamic Loading
-The previous initialization method requires that the application program know which TCTI module it is being linked against when the application is compiled. To support the dynamic discovery of TCTI module and to allow application code to link against multiple TCTIs dynamically we describe two mechanisms. First we provide a well known symbol to expose information about the TCTI module:
+The previous initialization method requires that the application program know which TCTI module it is being linked against when the application is compiled. To support the dynamic discovery of TCTI module and to allow application code to link against multiple TCTIs dynamically we describe two mechanisms. First we provide a well known symbol to expose information about the TCTI module. This is defined in `tss2_tcti.h` as:
 
 ```
 typedef const TSS2_TCTI_INFO* (*TSS2_TCTI_INFO) (void);
 ```
 
-Every TCTI module MUST implement a function of type `TSS2_TCTI_INFO` and it must be exposed through a symbol with the following name:
+Every TCTI module MUST implement a function of type `TSS2_TCTI_INFO` and it must be exposed through the symbol `Tss2_Tcti_Info`. The headers provide this string in `tss2_tcti.h` as:
 
 ```
 #define TSS2_TCTI_INFO_SYMBOL "Tss2_Tcti_Info"
@@ -34,7 +34,7 @@ Every TCTI module MUST implement a function of type `TSS2_TCTI_INFO` and it must
 
 The `TSS2_TCTI_INFO_SYMBOL` constant is defined for use by application developers for discovering this function at runtime. To supoprt dynamic TCTI loading the name of this symbol MUST be consistent across all TCTIs. Applications SHOULD never link to this symbol, it should only be used for dynamic loading (dlopen or equivalent). Applications that must link either statically or dynamically SHOULD use the initialization symbol unique to the TCTI.
 
-Functions of this type take no parameters and MUST always return a reference to a structure defined as: 
+Functions of this type take no parameters and MUST always return a reference to a structure as defined in `tss2_tcti.h` as: 
 ```
 typdef struct {
     const char *name;
