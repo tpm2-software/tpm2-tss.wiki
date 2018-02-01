@@ -36,7 +36,10 @@ The `TSS2_TCTI_INFO_SYMBOL` constant is defined for use by application developer
 
 Functions of this type take no parameters and MUST always return a reference to a structure as defined in `tss2_tcti.h` as: 
 ```
+typedef TSS2_TCTI_INFO_VERSION TSS2_TCTI_CONTEXT_VERSION;
+
 typdef struct {
+    TSS2_TCTI_INFO_VERSION version;
     const char *name;
     const char *description;
     const char *config_help;
@@ -48,12 +51,20 @@ Each field in this structure provides information to the caller about the TCTI m
 
 | field | purpose|
 |-------|--------|
+|version|version information for the TCTI module|
 |name   |the unique name of the TCTI module|
 |description|a human readable string describing the TCTI module|
 |config_help|a human readable string describing the format of the `conf` parameter `TSS2_TCTI_INIT` functions exposed by this module|
 |init|a reference to an initialization function of type `TSS2_TCTI_INIT`|
 
-The first 3 fields are self explanatory and intended to provide application developers with useful information about the TCTI module. TCTI authors should expect these strings to be displayed in output to users by application developers. The final field MUST provide the caller with a valid reference to an initialization function of type `TSS2_TCTI_INIT`. In most cases this SHOULD be a reference to the same function exposed by the TCTI module with a TCTI specific name for static and dynamic linking.
+## The `version` filed
+This field is the same type as defined for the context structure. Its value MUST be the same as would be returned by the same library in an initialized context structure.
+
+## The `name`, `description`, and `config_help` fields
+The next 3 fields are self explanatory and intended to provide application developers with useful information about the TCTI module. TCTI authors should expect these strings to be displayed in output to users.
+
+## The `init` field
+The final field MUST provide the caller with a valid reference to an initialization function of type `TSS2_TCTI_INIT`. In most cases this SHOULD be a reference to the same function exposed by the TCTI module with a TCTI specific name for static and dynamic linking.
 
 # Example Static or Dynamic Linking
 ```
