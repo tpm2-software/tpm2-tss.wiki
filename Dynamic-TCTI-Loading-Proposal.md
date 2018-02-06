@@ -1,9 +1,9 @@
 TCTI context initialization in previous spec versions has been left as "implementation specific". This proposal aims to standardize the TCTI initialization mechanism providing for both static and dynamic linking as well as dynamic loading.
 
 ## Definitions:
-static linking - libraries are linked at compile time and copied into the executable image
-dynamic linking - libraries are linked at runtime with operating system support / dynamic linker
-dynamic loading - libraries are loaded at runtime and symbols resolved manually
+- static linking - libraries are linked at compile time and copied into the executable image
+- dynamic linking - libraries are linked at runtime with operating system support / dynamic linker
+- dynamic loading - libraries are loaded at runtime and symbols resolved manually
 
 # Static and Dynamic Linking
 Static and dynamic linking to TCTI libraries is accomplished through a library specific initialization function. The authors of a TCTI module SHOULD minimize the possibility of name conflicts across TCTI modules by prefixing their initialization function name with a string unique to their library. While the name of this function is implementation specific, the type of the function SHOULD be, as defined in `tss2_tcti.h` as:
