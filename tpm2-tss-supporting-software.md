@@ -1,0 +1,12 @@
+# Currently supported
+- TPM2-Tools: https://github.com/tpm2-software/tpm2-tools
+- PKCS11: https://github.com/tpm2-software/tpm2-pkcs11 (in development)
+- OpenSSL: https://github.com/tpm2-software/tpm2-tss-engine (in development)
+- OpenConnect: http://git.infradead.org/users/dwmw2/openconnect.git/blob/tpm2:/gnutls_tpm2_esys.c (in development)
+
+# Projects to add support to
+- OpenVPN
+- WireGuard
+- Tinc
+- NetworkManager/wpa_supplicant 802.1X
+- gnome-keyring
