@@ -4,6 +4,7 @@
 - OpenSSL: https://github.com/tpm2-software/tpm2-tss-engine (in development)
 - OpenConnect: http://git.infradead.org/users/dwmw2/openconnect.git/blob/tpm2:/gnutls_tpm2_esys.c (in development)
 - cryptsetup/LUKS: https://github.com/AndreasFuchsSIT/cryptsetup-tpm-incubator (in development)
+- StrongSwan: https://wiki.strongswan.org/projects/strongswan/wiki/TPMPlugin
 
 # Projects to add support to
 - OpenVPN
@@ -11,3 +12,4 @@
 - Tinc
 - NetworkManager/wpa_supplicant 802.1X
 - gnome-keyring
+- KDE wallet
