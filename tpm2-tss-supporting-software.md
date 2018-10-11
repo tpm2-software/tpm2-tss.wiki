@@ -13,3 +13,4 @@
 - NetworkManager/wpa_supplicant 802.1X
 - gnome-keyring
 - KDE wallet
+- GNU-TLS
