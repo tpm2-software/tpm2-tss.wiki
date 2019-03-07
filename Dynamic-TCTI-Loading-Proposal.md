@@ -1,3 +1,5 @@
+NOTE: This proposed change to the TCTI specification was included in the TCG spec and published in version 1.0 revision 12: https://trustedcomputinggroup.org/wp-content/uploads/TSS_TCTI_v1.0_r12_PUBLIC_REVIEW.pdf
+
 TCTI context initialization in previous spec versions has been left as "implementation specific". This proposal aims to standardize the TCTI initialization mechanism providing for both static and dynamic linking as well as dynamic loading.
 
 ## Definitions:
