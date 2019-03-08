@@ -29,7 +29,7 @@ This creates not only duplicate effort (we already have 2 implementations) and a
 TSS2_RC
 Tss2_Tcti_Ldr_Init (const char *name,
                     const char *conf,
-                    TSS2_TCTI_CONTEXT **context);
+                    TSS2_TCTI_CONTEXT **tctiContext);
 ```
 By providing a single function that wraps all details of TCTI discovery, allocation and initialization we provide the most simple interface possible. This function takes the name of the TCTI library, a configuration string, and a reference to a reference to a `TSS2_TCTI_CONTEXT` structure.
 
@@ -40,12 +40,12 @@ By providing a single function that wraps all details of TCTI discovery, allocat
 
 # Finalization
 ```
-void Tss2_Tcti_Util_Finalize (TSS2_TCTI_CONTEXT *context);
+void Tss2_Tcti_Util_Finalize (TSS2_TCTI_CONTEXT **tctiContext);
 ```
 The `Finalize` function is the dual of the `Initialize` function above. `Finalize` is required as a mechanism to clean up whatever resources were reserved or allocated by the `Init` function. This function is separate from the `finalize` function from a specific TCTI though when invoked it MUST call the finalize function for the underlying TCTI before freeing the context.
 
 ## Parameters
-- context: The TCTI context to finalize and deallocate.
+- tctiContext: The TCTI context to finalize and deallocate. When the `Finalize` function deallocates the context it **MUST** set the `TSS2_TCTI_CONTEXT*` referenced by this context to NULL.
 
 # List
 ```
