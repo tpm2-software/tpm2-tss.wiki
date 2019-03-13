@@ -46,3 +46,15 @@ The `Finalize` function is the dual of the `Initialize` function above. `Finaliz
 
 ## Parameters
 - tctiContext: The TCTI context to finalize and deallocate. When the `Finalize` function deallocates the context it **MUST** set the `TSS2_TCTI_CONTEXT*` referenced by this context to NULL.
+
+# TaskList
+- [x] prototype implementation (https://github.com/flihp/tpm2-tss/tree/libtss2-tctildr)
+- [x] unit tests with coverage metrics > current master (~85%)
+- [ ] man page for Init function
+- [ ] man page for Finalize function
+- [ ] analyze impact on selection algorithms (spec is not prescriptive while tpm2-tss build very much is)
+- [ ] esys port
+- [ ] tools port
+- [ ] tabrmd port
+- [ ] openssl engine port
+- [ ] pkcs#11 module port
