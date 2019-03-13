@@ -50,6 +50,7 @@ The `Finalize` function is the dual of the `Initialize` function above. `Finaliz
 # TaskList
 - [x] prototype implementation (https://github.com/flihp/tpm2-tss/tree/libtss2-tctildr)
 - [x] unit tests with coverage metrics > current master (~85%)
+- [ ] clarify **NOTE** on default config string
 - [ ] man page for Init function
 - [ ] man page for Finalize function
 - [ ] analyze impact on selection algorithms (spec is not prescriptive while tpm2-tss build very much is)
