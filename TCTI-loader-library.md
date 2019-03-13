@@ -3,10 +3,10 @@ This is a proposal to add to the core TCTI specification a *new* library to auto
 - A function to automate unloading and finalizing TCTI contexts
 - A new library with header
 
-This library will be referred to as `tss2-tcti-ldr` for the remainder of this document. This is a "working name" and will probably change.
+This library will be referred to as `tss2-tctildr` for the remainder of this document. This is a "working name" and will probably change.
 
 # Design Constraints
-The addition of this new library should have no impact on the existing TCTI header. No changes are to be made to the TCTI structure: current structure is v2, not v3 structure should be required. The `tss2-tcti-ldr` library is intended to be a peer to the `tss2-esys` library and is intended for use by implementations of the `Esys_Initialize` function or users of this function who need to initialize a TCTI instance for use with the `Esys_Initialize` function. Implementations are constrained by the same functional requirements as `tss2-esys`.
+The addition of this new library should have no impact on the existing TCTI header. No changes are to be made to the TCTI structure: current structure is v2, not v3 structure should be required. The `tss2-tctildr` library is intended to be a peer to the `tss2-esys` library and is intended for use by implementations of the `Esys_Initialize` function or users of this function who need to initialize a TCTI instance for use with the `Esys_Initialize` function. Implementations are constrained by the same functional requirements as `tss2-esys`.
 
 ## Use-case
 Applications using the full set of TCTI features must currently implement the following in order to instantiate a TCTI context:
