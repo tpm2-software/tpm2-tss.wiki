@@ -35,7 +35,7 @@ By providing a single function that wraps all details of TCTI discovery, allocat
 
 ### Parameters
 - name: This string holds name of the TCTI library. For TCTIs that implement the dynamic loading protocol this value **MUST** be the same as exposed by the TCTI library through the 'name' field in the 'TSS2_TCTI_INFO' structure.  Additionally a NULL string, or the string "default" may be used to instantiate a default TCTI for the platform.
-- conf: The configuration string passed to the TCTI initialization function. **NOTE** (A NULL string is allowed, default.)
+- conf: The configuration string passed to the TCTI initialization function. **NOTE** (A NULL string is allowed, default. Q: TCTIs already provide NULL -> default mapping for configuration. If we don't pass NULL through then we'll be overriding the TCTIs default. Was this the intent here?)
 - context: A `TSS2_TCTI_CONTEXT**` used to return a reference to the allocated and initialized TCTI context back to the caller.
 
 # Finalization
