@@ -34,7 +34,7 @@ Tss2_Tctildr_Init (const char *name,
 By providing a single function that wraps all details of TCTI discovery, allocation and initialization we provide the most simple interface possible. This function takes the name of the TCTI library, a configuration string, and a reference to a reference to a `TSS2_TCTI_CONTEXT` structure.
 
 ### Parameters
-- name: This string holds name of the TCTI library. For TCTIs that implement the dynamic loading protocol this value **MUST** be the same as exposed by the TCTI library through the 'name' field in the 'TSS2_TCTI_INFO' structure.  Additionally the string "default" may be used to instantiate a default TCTI for the platform. **NOTE** (allow NULL name, default string should be exception to this).
+- name: This string holds name of the TCTI library. For TCTIs that implement the dynamic loading protocol this value **MUST** be the same as exposed by the TCTI library through the 'name' field in the 'TSS2_TCTI_INFO' structure.  Additionally a NULL string, or the string "default" may be used to instantiate a default TCTI for the platform.
 - conf: The configuration string passed to the TCTI initialization function. **NOTE** (A NULL string is allowed, default.)
 - context: A `TSS2_TCTI_CONTEXT**` used to return a reference to the allocated and initialized TCTI context back to the caller.
 
