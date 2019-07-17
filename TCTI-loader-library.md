@@ -35,7 +35,7 @@ By providing a single function that wraps all details of TCTI discovery, allocat
 
 ### Parameters
 - name: This string holds name of the TCTI library. For TCTIs that implement the dynamic loading protocol this value **MUST** be the same as exposed by the TCTI library through the 'name' field in the 'TSS2_TCTI_INFO' structure.  Additionally a NULL string, or the string "default" may be used to instantiate a default TCTI for the platform.
-- conf: The configuration string passed to the TCTI initialization function. **NOTE** (A NULL string is allowed, default. Q: TCTIs already provide NULL -> default mapping for configuration. If we don't pass NULL through then we'll be overriding the TCTIs default. Was this the intent here?)
+- conf: The configuration string passed to the TCTI initialization function. A NULL conf string will be passed through to the underlying TCTI.
 - context: A `TSS2_TCTI_CONTEXT**` used to return a reference to the allocated and initialized TCTI context back to the caller.
 
 # Finalization
@@ -50,12 +50,12 @@ The `Finalize` function is the dual of the `Initialize` function above. `Finaliz
 # TaskList
 - [x] prototype implementation (https://github.com/flihp/tpm2-tss/tree/libtss2-tctildr)
 - [x] unit tests with coverage metrics > current master (~85%)
-- [ ] clarify **NOTE** on default config string
-- [ ] man page skeletons & build integration
-- [ ] analyze impact on selection algorithms (spec is not prescriptive while tpm2-tss build very much is)
-- [ ] esys port
-- [ ] tools port
-- [ ] tabrmd port
+- [x] clarify **NOTE** on default config string
+- [x] man page skeletons & build integration
+- [x] analyze impact on selection algorithms (spec is not prescriptive while tpm2-tss build very much is)
+- [x] esys port
+- [ ] tools port - WIP here: https://github.com/flihp/tpm2-tools/tree/libtss2-tctildr
+- [ ] tabrmd port - WIP here: https://github.com/flihp/tpm2-abrmd/tree/libtss2-tctildr
 - [ ] openssl engine port
 - [ ] pkcs#11 module port
 - [ ] fill in man pages
